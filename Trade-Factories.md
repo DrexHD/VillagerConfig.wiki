@@ -3,7 +3,8 @@ Trade Factories are used in Minecraft's internal code, to determine what trades 
 
 ## BuyForOneEmeraldFactory
 This is one of the basic vanilla trades that is used by most vanilla trades and allows you to create trades, where the player inputs `price` amount of items and receives one emerald in return.
-### Example
+
+![](https://i.imgur.com/v4N0ivZ.png)
 ```json
 {
   "buy": "minecraft:wheat",
@@ -14,11 +15,11 @@ This is one of the basic vanilla trades that is used by most vanilla trades and 
   "type": "BuyForOneEmeraldFactory"
 }
 ```
-![](https://i.imgur.com/v4N0ivZ.png)
 
 ## SellItemFactory
 This factory is the opposite `BuyForOneEmeraldFactory` and allows the player to buy `count` amount of items for one emerald.
-### Example
+
+![](https://imgur.com/k0A5Ash.png)
 ```json
 {
   "sell": {
@@ -33,11 +34,11 @@ This factory is the opposite `BuyForOneEmeraldFactory` and allows the player to 
   "type": "SellItemFactory"
 }
 ```
-![](https://imgur.com/k0A5Ash.png)
 
 ## SellSuspiciousStewFactory
 In vanilla, SellSuspiciousStewFactory is used for creating the farmer's suspicious stew trades.
-### Example
+
+![](https://imgur.com/eDUpAf9.png)
 ```json
 {
   "effect": "minecraft:night_vision",
@@ -47,11 +48,11 @@ In vanilla, SellSuspiciousStewFactory is used for creating the farmer's suspicio
   "type": "SellSuspiciousStewFactory"
 }
 ```
-![](https://imgur.com/eDUpAf9.png)
 
 ## ProcessItemFactory
 This factory allows you to create trades that convert one item to another item for the cost of `price` emeralds.
-### Example
+
+![](https://imgur.com/K48XYWs.png)
 ```json
 {
   "secondBuy": {
@@ -71,11 +72,11 @@ This factory allows you to create trades that convert one item to another item f
   "type": "ProcessItemFactory"
 }
 ```
-![](https://imgur.com/K48XYWs.png)
 
 ## SellEnchantedToolFactory
 This is used by a couple of trades in vanilla to generate trades with various random enchantments.
-### Example
+
+![](https://imgur.com/uiizu6K.png)
 ```json
 {
   "tool": {
@@ -90,11 +91,11 @@ This is used by a couple of trades in vanilla to generate trades with various ra
   "type": "SellEnchantedToolFactory"
 }
 ```
-![](https://imgur.com/uiizu6K.png)
 
 ## TypeAwareBuyForOneEmeraldFactory
 This factory allows you to generate trades depending on the profession of the villager.
-### Example
+
+![](https://imgur.com/mmn7VQm.png)
 ```json
 {
   "map": {
@@ -112,11 +113,11 @@ This factory allows you to generate trades depending on the profession of the vi
   "type": "TypeAwareBuyForOneEmeraldFactory"
 }
 ```
-![](https://imgur.com/mmn7VQm.png)
 
 ## SellPotionHoldingItemFactory
 This factory is used by the fletcher to create potion arrow trades.
-### Example
+
+![](https://imgur.com/6lpULY5.png)
 ```json
 {
   "sell": {
@@ -133,22 +134,22 @@ This factory is used by the fletcher to create potion arrow trades.
   "type": "SellPotionHoldingItemFactory"
 }
 ```
-![](https://imgur.com/6lpULY5.png)
 
 ## EnchantBookFactory
 This trade is used by the librarian to create its enchanted book trades. The `experience` variable does not affect the level of the enchantments.
-### Example
+
+![](https://imgur.com/SitNJ5t.png)
 ```json
 {
   "experience": 1,
   "type": "EnchantBookFactory"
 }
 ```
-![](https://imgur.com/SitNJ5t.png)
 
 ## SellMapFactory
 This is a special factory used by the cartographer to create explorer maps, which can be used to find certain structures.
-### Example
+
+![](https://imgur.com/IIjRJ6o.png)
 ```json
 {
   "price": 13,
@@ -159,11 +160,11 @@ This is a special factory used by the cartographer to create explorer maps, whic
   "type": "SellMapFactory"
 }
 ```
-![](https://imgur.com/IIjRJ6o.png)
 
 ## SellDyedArmorFactory
 This factory is only used by the fletcher and creates randomly colored armor pieces.
-### Example
+
+![](https://imgur.com/GbQT9tc.png)
 ```json
 {
   "sell": "minecraft:leather_leggings",
@@ -173,4 +174,3 @@ This factory is only used by the fletcher and creates randomly colored armor pie
   "type": "SellDyedArmorFactory"
 }
 ```
-![](https://imgur.com/GbQT9tc.png)
