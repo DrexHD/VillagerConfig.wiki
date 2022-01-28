@@ -1,9 +1,8 @@
-# VillagerFix Wiki
-<img src="https://i.imgur.com/NyrlYT1.png" width="64"/>
 
-Welcome to the VillagerFix Wiki. This wiki will help you create a data pack for custom trades.
+VillagerConfig is a powerful open-source Minecraft fabric mod that provides several utilities for Villager configuration.
 
-## Overview
-[Get Started](https://github.com/DrexHD/VillagerFix/wiki/Get-started)
+***
+## Tutorials
+* [Get Started](https://github.com/DrexHD/VillagerConfig/wiki/Get-started)
 
-[Trade Factories](https://github.com/DrexHD/VillagerFix/wiki/Trade-Factories)
+* [Trade Factories](https://github.com/DrexHD/VillagerConfig/wiki/Trade-Factories)
