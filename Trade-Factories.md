@@ -1,42 +1,65 @@
 # Trade Factories
 Trade Factories are used in Minecraft's internal code, to determine what trades a villager should have. There are currently ten Trade Factories in vanilla, which are used to create all vanilla trades. This article will explain how these and our custom Trade Factories, which are a lot more powerful work, and how you can use them to create your own custom trades.
 
-## Custom Trade Factories
+# Custom Trade Factories
 
-### VF_TradeItemFactory
-This is a simple yet powerful Trade factory implemented by VillagerFix. This allows you to freely choose, the three items involved in the trade. You can even create trades with a custom tag (as seen in the below example). It is not recommended to add tags to the buy items, because for them to work the player needs an item with _exact_ same tags (in the same order). Also, note when specifying tags you need to [escape](https://onlinestringtools.com/escape-string) the string first.
+## Behaviour pack Factory
+The behavior trade is a custom trade factory of VillagerConfig, based on the syntax of [bedrock behavior packs](https://docs.microsoft.com/en-us/minecraft/creator/documents/behaviorpack).
 
-![](https://imgur.com/MfFtR71.png)
+**Note:** _To be compatible with bedrocks trade packs, this factory doesn't need to provide a type entry._
+
+| Parameter  | Type               | Description                                                                                                  | Mandatory       |
+|------------|--------------------|--------------------------------------------------------------------------------------------------------------|-----------------|
+| wants      | TradeItem[]        | An array of `TradeItem`s, specifies what the player needs to pay. The array must contain `1-2` entries. | Yes             |
+| sell       | TradeItem[]        | An array of `TradeItem`s, specifies what the player gets. The array must contain exactly `1` entry.     | Yes             |
+| trader_exp | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | How much the villager will level up when this trade is used                                                 | No, default `1` |
+| max_uses   | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | How often this trade can be used, until the villager needs to restock                                        | No, default `12` |
+### Trade Item
+| Parameter        | Type               | Description                                                                                              | Mandatory                                               |
+|------------------|--------------------|----------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
+| item             | Item               | The base item id. (eg: `"minecraft:stone"`)                                                              | Yes                                                     |
+| choice           | TradeItem[]        | If this value is present all others will be ignored and one value will be randomly chosen from this list | No                                                      |
+| quantity         | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | The item count                                                                                           | No, default `1`                                         |
+| price_multiplier | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | This defines how much the item count of the first buy item is affected by special prices                 | Can only be specified for first buy item, default `0.2` |
+| functions        | [LootFunction[]](https://minecraft.fandom.com/wiki/Item_modifier#Loot_function_JSON_format) | An array of `LootFunction`s that can specify how an item may be changed                                  | No, default `none`                                      |
+
+![](https://i.imgur.com/iFtWPtU.png)
 ```json
 {
-    "firstBuy":
+  "wants": [
     {
-        "id": "skeleton_skull",
-        "count": 1
-    },
-    "secondBuy":
+      "item": "minecraft:emerald",
+      "quantity": 3,
+      "price_multiplier": 0.2
+    }
+  ],
+  "gives": [
     {
-        "id": "grass_block",
-        "count": 1
-    },
-    "sell":
-    {
-        "id": "player_head",
-        "count": 1,
-        "tag": "{SkullOwner:{Id:[I;0,0,0,0],Properties:{textures:[{Value:\"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzk1ZDM3OTkzZTU5NDA4MjY3ODQ3MmJmOWQ4NjgyMzQxM2MyNTBkNDMzMmEyYzdkOGM1MmRlNDk3NmIzNjIifX19\"}]}}}"
-    },
-    "price": 20,
-    "maxUses": 16,
-    "experience": 2,
-    "multiplier": 0.05,
-    "type": "VF_TradeItemFactory"
+      "item": "minecraft:fishing_rod",
+      "quantity": 1,
+      "functions": [
+        {
+          "function": "enchant_with_levels",
+          "treasure": false,
+          "levels": {
+            "min": 5,
+            "max": 19
+          }
+        }
+      ]
+    }
+  ],
+  "trader_exp": 10,
+  "max_uses": 3,
+  "reward_exp": true
 }
 ```
 
-## Vanilla Trade Factories
+# Vanilla Trade Factories
+The following article explains how the vanilla factories work. It is however advised to use VillagerConfigs custom factories because they are way more powerful and designed to be configurable. 
 
-### BuyForOneEmeraldFactory
-This is one of the basic vanilla trades that is used by most vanilla trades and allows you to create trades, where the player inputs `price` amount of items and receives one emerald in return.
+## BuyForOneEmeraldFactory
+This is one of the basic vanilla trades that is used by most vanilla trades and allows you to create trades, where the player inputs the` price` amount of items and receives one emerald in return.
 
 ![](https://i.imgur.com/v4N0ivZ.png)
 ```json
@@ -50,7 +73,7 @@ This is one of the basic vanilla trades that is used by most vanilla trades and 
 }
 ```
 
-### SellItemFactory
+## SellItemFactory
 This factory is the opposite `BuyForOneEmeraldFactory` and allows the player to buy `count` amount of items for one emerald.
 
 ![](https://imgur.com/k0A5Ash.png)
@@ -69,7 +92,7 @@ This factory is the opposite `BuyForOneEmeraldFactory` and allows the player to 
 }
 ```
 
-### SellSuspiciousStewFactory
+## SellSuspiciousStewFactory
 In vanilla, SellSuspiciousStewFactory is used for creating the farmer's suspicious stew trades.
 
 ![](https://imgur.com/eDUpAf9.png)
@@ -83,7 +106,7 @@ In vanilla, SellSuspiciousStewFactory is used for creating the farmer's suspicio
 }
 ```
 
-### ProcessItemFactory
+## ProcessItemFactory
 This factory allows you to create trades that convert one item to another item for the cost of `price` emeralds.
 
 ![](https://imgur.com/K48XYWs.png)
@@ -107,7 +130,7 @@ This factory allows you to create trades that convert one item to another item f
 }
 ```
 
-### SellEnchantedToolFactory
+## SellEnchantedToolFactory
 This is used by a couple of trades in vanilla to generate trades with various random enchantments.
 
 ![](https://imgur.com/uiizu6K.png)
@@ -126,7 +149,7 @@ This is used by a couple of trades in vanilla to generate trades with various ra
 }
 ```
 
-### TypeAwareBuyForOneEmeraldFactory
+## TypeAwareBuyForOneEmeraldFactory
 This factory allows you to generate trades depending on the profession of the villager.
 
 ![](https://imgur.com/mmn7VQm.png)
@@ -148,7 +171,7 @@ This factory allows you to generate trades depending on the profession of the vi
 }
 ```
 
-### SellPotionHoldingItemFactory
+## SellPotionHoldingItemFactory
 This factory is used by the fletcher to create potion arrow trades.
 
 ![](https://imgur.com/6lpULY5.png)
@@ -169,7 +192,7 @@ This factory is used by the fletcher to create potion arrow trades.
 }
 ```
 
-### EnchantBookFactory
+## EnchantBookFactory
 This trade is used by the librarian to create its enchanted book trades. The `experience` variable does not affect the level of the enchantments.
 
 ![](https://imgur.com/SitNJ5t.png)
@@ -180,7 +203,7 @@ This trade is used by the librarian to create its enchanted book trades. The `ex
 }
 ```
 
-### SellMapFactory
+## SellMapFactory
 This is a special factory used by the cartographer to create explorer maps, which can be used to find certain structures.
 
 ![](https://imgur.com/IIjRJ6o.png)
@@ -195,7 +218,7 @@ This is a special factory used by the cartographer to create explorer maps, whic
 }
 ```
 
-### SellDyedArmorFactory
+## SellDyedArmorFactory
 This factory is only used by the fletcher and creates randomly colored armor pieces.
 
 ![](https://imgur.com/GbQT9tc.png)
