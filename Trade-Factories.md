@@ -11,7 +11,7 @@ The behavior trade is a custom trade factory of VillagerConfig, based on the syn
 | Parameter  | Type               | Description                                                                                                  | Mandatory       |
 |------------|--------------------|--------------------------------------------------------------------------------------------------------------|-----------------|
 | wants      | TradeItem[]        | An array of `TradeItem`s, specifies what the player needs to pay. The array must contain `1-2` entries. | Yes             |
-| sell       | TradeItem[]        | An array of `TradeItem`s, specifies what the player gets. The array must contain exactly `1` entry.     | Yes             |
+| gives       | TradeItem[]        | An array of `TradeItem`s, specifies what the player gets. The array must contain exactly `1` entry.     | Yes             |
 | trader_exp | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | How much the villager will level up when this trade is used                                                 | No, default `1` |
 | max_uses   | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | How often this trade can be used, until the villager needs to restock                                        | No, default `12` |
 ### Trade Item
