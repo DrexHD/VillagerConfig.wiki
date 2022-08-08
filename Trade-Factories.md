@@ -55,6 +55,88 @@ The behavior trade is a custom trade factory of VillagerConfig, based on the syn
 }
 ```
 
+## VC_EnchantBookFactory
+This factory generates trades similar to vanilla `EnchantBookFactory` but allows way more configuration regarding input and what enchantments are picked.
+
+| Parameter           | Type                                                                            | Description                                                                                             | Mandatory        |
+|---------------------|---------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|------------------|
+| wants               | TradeItem[]                                                                     | An array of `TradeItems`, specifies what the player needs to pay. The array must contain `1-2` entries. | Yes              |
+| enchantments        | Enchantments                                                                    | What kind of enchanted books the villager sells                                                         | Yes              |
+| treasure_multiplier | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | Price multiplier for treasure enchantment books                                                         | No, default `2`  |
+| base_price          | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | Used for calculating the price (formula below)                                                          | No, default `2`  |
+| level_price         | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | Used for calculating the price (formula below)                                                          | No, default `3`  |
+| random_base_price   | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | Used for calculating the price (formula below)                                                          | No, default `5`  |
+| random_level_price  | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | Used for calculating the price (formula below)                                                          | No, default `10` |
+| trader_exp          | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | How much the villager will level up when this trade is used                                             | No, default `1`  |
+| max_uses            | [NumberProvider](https://minecraft.fandom.com/wiki/Loot_table#Number_Providers) | How often this trade can be used, until the villager needs to restock                                   | No, default `12` |
+| type                | FactoryType                                                                     | Type needs to be set to **VC_EnchantBookFactory**                                                       | Yes              |
+
+The formula for calculating the cost is `base_price + random.nextInt(random_base_price + level * random_level_price) + level_price * level`
+
+| Parameter | Type                 | Description                                             | Mandatory          |
+|-----------|----------------------|---------------------------------------------------------|--------------------|
+| treasure  | boolean              | Whether or not to include treasure enchantments         | No, default `true` |
+| blacklist | [Enchantment](https://minecraft.fandom.com/wiki/Enchanting#Summary_of_enchantments)[]        | A list of enchantments that should be excluded          | No, default empty  |
+| rarities  | [Enchantment.Rarity](https://minecraft.fandom.com/wiki/Enchanting#Summary_of_enchantments)[] | A list of rarities that enchantments may be picked from | No, default empty  |
+
+| Rarity    | Weight |
+|-----------|--------|
+| COMMON    | 10     |
+| UNCOMMON  | 5      |
+| RARE      | 2      |
+| VERY_RARE | 1      |
+
+![](https://i.imgur.com/VnjYwlK.png)
+```json
+{
+  "wants": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:book",
+      "quantity": 5
+    }
+  ],
+  "enchantments": {
+    "blacklist": [
+      "minecraft:mending"
+    ]
+  },
+  "type": "VC_EnchantBookFactory"
+}
+```
+![](https://i.imgur.com/s4o8aoG.png)
+```json
+{
+  "wants": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  ],
+  "enchantments": {
+    "blacklist": [
+      "minecraft:binding_curse",
+      "minecraft:vanishing_curse"
+    ],
+    "rarities": [
+      "VERY_RARE"
+    ]
+  },
+  "treasure_multiplier": 1.5,
+  "base_price": 10,
+  "level_price": 8,
+  "random_base_price": 0,
+  "random_level_price": 0,
+  "trader_exp": 10,
+  "max_uses": 3,
+  "type": "VC_EnchantBookFactory"
+}
+```
+
 # Vanilla Trade Factories
 The following article explains how the vanilla factories work. It is however advised to use VillagerConfigs custom factories because they are way more powerful and designed to be configurable. 
 
