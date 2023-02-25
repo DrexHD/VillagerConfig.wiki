@@ -4,5 +4,3 @@ VillagerConfig is a powerful open-source Minecraft fabric mod that provides seve
 ***
 ## Tutorials
 * [Get Started](https://github.com/DrexHD/VillagerConfig/wiki/Get-started)
-
-* [Trade Factories](https://github.com/DrexHD/VillagerConfig/wiki/Trade-Factories)

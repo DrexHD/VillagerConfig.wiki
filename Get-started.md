@@ -58,7 +58,7 @@ To customize your datapack navigate through the files and look for the file of t
   ]
 }
 ```
-Each villager profession can have different trades. Trades are structured by tiers, which can be unlocked by trading and leveling up villagers. Each tier consists of a list of groups. Each group contains a list of available trades and a number (`num_to_select`), to choose how many trades should be picked for that group.
+Each villager profession can have different trades. Trades are structured by tiers, which can be unlocked by trading (`trader_experience`) and leveling up villagers. Each tier consists of a list of `groups` and `total_exp_required` (which is used to determine when a villager should level up). Each group contains a list of available trades and a number (`num_to_select`), to choose how many trades should be picked for that group.
 
 ## Trade Structure
 | **Parameter**       | **Type**                                                                                     | **Description**                                                                                            | **Mandatory**     |
