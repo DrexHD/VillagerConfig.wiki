@@ -1,3 +1,6 @@
+# @Deprecated
+This page is no longer relevant, as of version **4.0**! 
+
 # Trade Factories
 Trade Factories are used in Minecraft's internal code, to determine what trades a villager should have. There are currently ten Trade Factories in vanilla, which are used to create all vanilla trades. This article will explain how these and our custom Trade Factories, which are a lot more powerful work, and how you can use them to create your own custom trades.
 

@@ -8,6 +8,10 @@ Copy the `data` folder, you generated above into a folder, with the name of your
 
 # Customizing the datapack
 To customize your datapack navigate through the files and look for the file of the profession you want to change.
+
+## Generator
+Manually modifying trade files is quite tedious, and because of that, I've created a [trade generator](https://villagerconfig.vercel.app/villagerconfig/?preset=butcher), which has an instant preview panel and an easy to use, user interface for configuring the trade files!
+
 ## General Structure
  Trade data files are json files, structured like this:
 ```json
