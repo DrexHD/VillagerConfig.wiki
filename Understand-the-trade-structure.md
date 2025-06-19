@@ -1,17 +1,3 @@
-This page will guide you through the process of creating your own custom Villager Trades data pack.
-
-# Generate Default Datapack
-To get started it will be useful, to generate a data pack that recreates the current trades. Start a server / open a world, with all the mods you want to play with. Run `/villagerconfig generate` to generate all necessary files in `/config/VillagerConfig/generated`.
-
-# Create a Datapack
-Copy the `data` folder, you generated above into a folder, with the name of your datapack. Add a [pack.mcmeta](https://minecraft.fandom.com/wiki/Data_pack#pack.mcmeta) into your datapack folder and remove all files from villager professions that you don't intend to change. **Congratulations, you have created a working datapack.** :tada:
-
-# Customizing the datapack
-To customize your datapack navigate through the files and look for the file of the profession you want to change.
-
-## Generator
-Manually modifying trade files is quite tedious, and because of that, I've created a [trade generator](https://villagerconfig.vercel.app/villagerconfig/?preset=butcher), which has an instant preview panel and an easy to use, user interface for configuring the trade files!
-
 ## General Structure
  Trade data files are json files, structured like this:
 ```json
