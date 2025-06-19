@@ -34,9 +34,15 @@ Because we want to modify the `farmer` trades we pick `farmer` and click `Save a
 
 You can now click the three dots in the project window and choose `Download data pack` to download a usable datapack with your trades.
 
+### Testing
+
 To test your datapack put it (the zip you got from the generator) into your worlds / servers `datapack` folder. After running `/reload` or rejoining your world / rebooting your server, the datapack should now be listed in `/datapack list`.
 
 You can now spawn new villagers and check their trades, if you followed all steps correctly you should now see your trades in-game.
 
 *Note that in our example the glow berries wont show up for each farmer villager, similar to how vanilla villagers don't always trade wheat. Just try again until you see them. You can optionally also increase the `Num to select` value to ensure all trades are picked!*
 <img src="https://github.com/user-attachments/assets/c95f84c3-fe22-4206-b556-b2b19a8ee8f8" alt="image" width="800"/>
+
+### What's next?
+
+You are now equipped with the basic knowledge to create your own custom trades. For more detailed information about the way trades are defined you should continue by reading [Understand the trade structure](https://github.com/DrexHD/VillagerConfig/wiki/Understand-the-trade-structure)
