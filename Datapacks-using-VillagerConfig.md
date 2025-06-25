@@ -2,6 +2,14 @@
 
 A list of known datapacks using VillagerConfig.
 
+## Better Wandering Traders
+A datapack that improves the trades of wandering traders
+
+![](https://i.imgur.com/wu6qEKt.png)
+
+### Links
+- Modrinth: https://modrinth.com/datapack/better-wanderingtraders
+
 ## Wandering Settlers
 Enables 0-2 villager spawn eggs to be bought from Wandering Traders
 
