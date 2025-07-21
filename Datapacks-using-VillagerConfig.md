@@ -5,10 +5,14 @@ A list of known datapacks using VillagerConfig.
 ## Better Wandering Traders
 A datapack that improves the trades of wandering traders
 
-![](https://i.imgur.com/wu6qEKt.png)
-
 ### Links
 - Modrinth: https://modrinth.com/datapack/better-wanderingtraders
+
+## Villager Rebalanced
+This datapack modifies the trades of the armorer, the weaponsmith and the toolsmith as well as those of the wandering trader in order to mix the current trades with those of the trade rebalanced.
+
+### Links
+- Modrinth: https://modrinth.com/datapack/villager-rebalanced
 
 ## Wandering Settlers
 Enables 0-2 villager spawn eggs to be bought from Wandering Traders
