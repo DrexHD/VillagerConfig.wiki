@@ -2,6 +2,13 @@
 
 A list of known datapacks using VillagerConfig.
 
+## Better Vanilla Villager Trades
+Using VillagerConfig, this fixes many of the problems with Villager trading in a way that still feels vanilla, incorporating some of the ideas from the experimental trading snapshots.
+
+### Links:
+- Modrinth: https://modrinth.com/datapack/better-vanilla-villager-trades
+- Wiki: https://github.com/AspieGamer13/Better-Vanilla-Villager-Trades/wiki
+
 ## Better Wandering Traders
 A datapack that improves the trades of wandering traders
 
