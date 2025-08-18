@@ -2,6 +2,12 @@
 
 A list of known datapacks using VillagerConfig.
 
+## Best Librarian's Trades
+Tired of endlessly resetting librarians to get Mending, Sharpness V, or Efficiency V upgrades? This datapack overhauls the Librarian’s trades, offering **powerful enchantments at balanced prices**—no more grinding, just fair trading!
+
+### Links:
+- Modrinth: https://modrinth.com/datapack/best-librarian-trade
+
 ## Better Vanilla Villager Trades
 Using VillagerConfig, this fixes many of the problems with Villager trading in a way that still feels vanilla, incorporating some of the ideas from the experimental trading snapshots.
 
