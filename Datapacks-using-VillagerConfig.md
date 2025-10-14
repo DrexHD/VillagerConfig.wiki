@@ -5,32 +5,32 @@ A list of known datapacks using VillagerConfig.
 ## Best Librarian's Trades
 Tired of endlessly resetting librarians to get Mending, Sharpness V, or Efficiency V upgrades? This datapack overhauls the Librarian’s trades, offering **powerful enchantments at balanced prices**—no more grinding, just fair trading!
 
-### Links:
+**Links:**
 - Modrinth: https://modrinth.com/datapack/best-librarian-trade
 
 ## Better Vanilla Villager Trades
 Using VillagerConfig, this fixes many of the problems with Villager trading in a way that still feels vanilla, incorporating some of the ideas from the experimental trading snapshots.
 
-### Links:
+**Links:**
 - Modrinth: https://modrinth.com/datapack/better-vanilla-villager-trades
 - Wiki: https://github.com/AspieGamer13/Better-Vanilla-Villager-Trades/wiki
 
 ## Better Wandering Traders
 A datapack that improves the trades of wandering traders
 
-### Links
+**Links:**
 - Modrinth: https://modrinth.com/datapack/better-wanderingtraders
 
 ## Villager Rebalanced
 This datapack modifies the trades of the armorer, the weaponsmith and the toolsmith as well as those of the wandering trader in order to mix the current trades with those of the trade rebalanced.
 
-### Links
+**Links:**
 - Modrinth: https://modrinth.com/datapack/villager-rebalanced
 
 ## Wandering Settlers
 Enables 0-2 villager spawn eggs to be bought from Wandering Traders
 
-### Links
+**Links:**
 - Modrinth: https://modrinth.com/datapack/wandering-settlers
 
 ***
