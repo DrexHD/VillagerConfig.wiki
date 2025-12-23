@@ -8,6 +8,13 @@ Tired of endlessly resetting librarians to get Mending, Sharpness V, or Efficien
 **Links:**
 - Modrinth: https://modrinth.com/datapack/best-librarian-trade
 
+## Better Mason Trades
+Adds convenient trades for common building blocks (Tuff, Calcite, Bricks, Mud Bricks, Packed Mud, Terracotta) to the Mason
+
+
+**Links:**
+- Modrinth: https://modrinth.com/datapack/better-mason-trades
+
 ## Better Vanilla Villager Trades
 Using VillagerConfig, this fixes many of the problems with Villager trading in a way that still feels vanilla, incorporating some of the ideas from the experimental trading snapshots.
 
